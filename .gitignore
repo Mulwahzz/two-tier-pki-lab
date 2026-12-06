@@ -1,0 +1,57 @@
+# Private keys and credentials
+*.key
+*.key.pem
+*.p12
+*.pfx
+*.pem.key
+.env
+.env.*
+
+# SoftHSM token storage
+tokens/
+softhsm/tokens/
+*.object
+*.lock
+
+# Backups and restored environments
+backup/
+backups/
+restore-test/
+
+# Live CA databases and state
+index.txt*
+serial*
+crlnumber*
+newcerts/
+
+# Local generated certificate material
+root-ca/private/
+issuing-ca/private/
+server/private/
+
+# macOS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Additional PKI protections
+*.pem
+*.crt
+*.cer
+*.csr
+*.sig
+*.der
+*.p7b
+*.p7c
+*.jks
+*.keystore
+
+# CA databases and generated state
+index.txt*
+serial*
+crlnumber*
+newcerts/
+root-ca/
+issuing-ca/
+server/
+softhsm/

@@ -1,0 +1,8 @@
+# SoftHSM2 example configuration
+# Replace this path with your actual token directory.
+# Never publish your actual token storage.
+
+directories.tokendir = /path/to/PKI-Lab/softhsm/tokens
+objectstore.backend = file
+log.level = INFO
+slots.removable = false

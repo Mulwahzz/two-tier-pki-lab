@@ -1,0 +1,16 @@
+flowchart TD
+    A["Root Certificate Authority<br/>RSA 4096-bit key"]
+    B["Issuing Certificate Authority<br/>RSA 4096-bit key"]
+    C["TLS Server<br/>RSA 2048-bit key"]
+    D["Server Certificate<br/>localhost"]
+    E["Certificate Revocation List<br/>CRL"]
+    F["SoftHSM2<br/>PKCS#11 token storage"]
+    G["Backup and Recovery<br/>Restored token verification"]
+
+    A -->|"Signs CA certificate"| B
+    B -->|"Issues server certificate"| C
+    C --> D
+    B -->|"Signs and publishes"| E
+    F -.->|"Protects CA private keys"| A
+    F -.->|"Protects CA private keys"| B
+    F --> G

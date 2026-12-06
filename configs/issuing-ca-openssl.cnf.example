@@ -1,0 +1,67 @@
+
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir = $ENV::PKI_LAB_DIR/issuing-ca
+certs             = $dir/certs
+crl_dir           = $dir/crl
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+certificate       = $dir/certs/issuing-ca.cert.pem
+private_key       = $ENV::ISSUING_CA_KEY_URI
+
+default_md        = sha256
+default_days      = 825
+default_crl_days  = 7
+policy            = policy_loose
+email_in_dn       = no
+copy_extensions   = none
+unique_subject    = no
+
+[ policy_loose ]
+countryName             = optional
+stateOrProvinceName     = optional
+localityName            = optional
+organizationName        = optional
+organizationalUnitName  = optional
+commonName              = supplied
+emailAddress            = optional
+
+[ req ]
+default_bits        = 4096
+default_md          = sha256
+distinguished_name  = req_distinguished_name
+string_mask         = utf8only
+prompt              = no
+
+[ req_distinguished_name ]
+C  = KE
+ST = Nairobi
+O  = PKI Lab
+OU = Issuing Certificate Authority
+CN = PKI Lab Issuing CA
+
+[ v3_intermediate_ca ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer
+basicConstraints       = critical, CA:true, pathlen:0
+keyUsage               = critical, keyCertSign, cRLSign
+
+[ server_cert ]
+basicConstraints       = critical, CA:false
+nsCertType             = server
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth
+subjectAltName         = @alt_names
+
+[ alt_names ]
+DNS.1 = localhost
+IP.1  = 127.0.0.1
+
+[ crl_ext ]
+authorityKeyIdentifier = keyid:always
